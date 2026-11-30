@@ -1,1 +1,6 @@
 $theme-primary: #272729;
+
+// Header (menu bar) heights, shared by Header.scss and anything that sits below the header
+$mobile-navbar-height: 80px;
+$tablet-navbar-height: 70px;
+$desktop-navbar-height: 60px;
