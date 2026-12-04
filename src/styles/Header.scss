@@ -1,14 +1,10 @@
 @import "_theme.scss";
 @import "media-queries.scss";
 
-$mobile-navbar-height: 80px;
-$tablet-navbar-height: 70px;
-$desktop-navbar-height: 60px;
-
 .header {
   height: auto;
   width: 100%;
-  position: sticky;
+  position: fixed;
   top: 0px;
   display: flex;
   align-items: flex-start;
@@ -16,6 +12,20 @@ $desktop-navbar-height: 60px;
 
   @include mobile {
     height: $mobile-navbar-height;
+  }
+}
+
+// The header is position: fixed, so it doesn't take up space in the page.
+// Push the page content down by the header's height so nothing hides behind it.
+.header + main {
+  padding-top: $desktop-navbar-height;
+
+  @include tablet {
+    padding-top: $tablet-navbar-height;
+  }
+
+  @include mobile {
+    padding-top: $mobile-navbar-height;
   }
 }
 
@@ -101,7 +111,7 @@ $desktop-navbar-height: 60px;
   transition: ease-in-out 0.2s;
 
   @include tablet {
-    height: tablet-navbar-height;
+    height: $tablet-navbar-height;
   }
 
   @include mobile {

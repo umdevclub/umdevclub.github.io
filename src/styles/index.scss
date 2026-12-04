@@ -5,6 +5,14 @@
   box-sizing: border-box;
 }
 
+// Turn off the elastic "bounce" when scrolling past the top/bottom of the page.
+// The header is position: fixed, so the bounce would pull the page away from it
+// and show the background in the gap.
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
